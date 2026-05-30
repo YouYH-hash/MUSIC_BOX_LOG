@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>课设日志 · 多功能电子八音盒 | 硬件安装记录</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9edf2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        /* 头部 */
+        .header {
+            background: linear-gradient(135deg, #1a3c5e, #2c5a7a);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .header h1 {
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .header h1 span {
+            background: #ffd966;
+            color: #1a3c5e;
+            font-size: 14px;
+            padding: 4px 12px;
+            border-radius: 30px;
+        }
+        .header p {
+            margin-top: 12px;
+            opacity: 0.9;
+            font-size: 15px;
+        }
+        .member-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+        
+        /* 卡片通用样式 */
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 22px 25px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+        }
+        .card h2 {
+            color: #1a3c5e;
+            font-size: 20px;
+            border-left: 5px solid #ff9800;
+            padding-left: 15px;
+            margin-bottom: 18px;
+        }
+        .card h3 {
+            color: #2c5a7a;
+            font-size: 17px;
+            margin: 15px 0 10px 0;
+        }
+        
+        /* 表单样式 */
+        label {
+            font-weight: 600;
+            color: #2c5a7a;
+            display: block;
+            margin: 12px 0 5px 0;
+            font-size: 14px;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #ff9800;
+            box-shadow: 0 0 0 3px rgba(255,152,0,0.1);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        /* 按钮 */
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: #ff9800;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #e68900;
+            transform: scale(1.02);
+        }
+        .btn-secondary {
+            background: #e0e7ef;
+            color: #2c5a7a;
+        }
+        .btn-secondary:hover {
+            background: #cdd6e0;
+        }
+        .btn-danger {
+            background: #fee2e2;
+            color: #c0392b;
+        }
+        .btn-danger:hover {
+            background: #fcc5c5;
+        }
+        
+        /* 日志条目 */
+        .log-entry {
+            background: #fef9f0;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 18px;
+            border-left: 6px solid #ff9800;
+            transition: 0.2s;
+        }
+        .log-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #ffe0b5;
+        }
+        .log-date {
+            font-size: 13px;
+            color: #ff9800;
+            font-weight: 600;
+            background: #fff0dd;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+        .log-stage {
+            background: #1a3c5e;
+            color: white;
+            font-size: 12px;
+            padding: 3px 12px;
+            border-radius: 20px;
+        }
+        .log-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a3c5e;
+            margin: 10px 0 8px 0;
+        }
+        .log-section {
+            margin: 12px 0;
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+        }
+        .log-section strong {
+            color: #e68900;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .log-content {
+            color: #2c3e50;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        .delete-log {
+            text-align: right;
+            margin-top: 12px;
+        }
+        .delete-log button {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .delete-log button:hover {
+            color: #c0392b;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #8aa4bc;
+            background: #fafcfd;
+            border-radius: 20px;
+        }
+        
+        .stats-bar {
+            background: #eef2f7;
+            padding: 12px 18px;
+            border-radius: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .search-box input {
+            margin: 0;
+            padding: 8px 15px;
+            width: 220px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #7a8e9e;
+            font-size: 13px;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            .card { padding: 16px; }
+            .header h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>
+            🎵 多功能电子八音盒 
+            <span>硬件安装日志</span>
+        </h1>
+        <p>课设项目 · 记录电路设计、硬件搭建与调试全过程</p>
+        <div class="member-badge">🔧 负责部分：硬件安装与电路设计 | 小组成员：XXX</div>
+    </div>
+
+    <!-- 添加日志区域 -->
+    <div class="card">
+        <h2>📝 记录今日工作</h2>
+        <div>
+            <label>📌 工作阶段</label>
+            <select id="workStage">
+                <option value="电路设计">⚡ 电路设计</option>
+                <option value="元件焊接">🔧 元件焊接/搭建</option>
+                <option value="调试测试">📊 调试与测试</option>
+                <option value="整机组装">🖥️ 整机组装</option>
+                <option value="问题排查">⚠️ 问题排查</option>
+            </select>
+            
+            <label>📖 设计/工作内容</label>
+            <textarea id="designContent" placeholder="描述今天的设计思路、完成的电路连接、元件布局等..."></textarea>
+            
+            <label>⚠️ 遇到的问题</label>
+            <textarea id="problems" placeholder="例如：引脚接触不良、噪声干扰、电压不稳定、元件选型问题..."></textarea>
+            
+            <label>✅ 解决方案 / 收获</label>
+            <textarea id="solutions" placeholder="如何解决的？或者今天学到了什么..."></textarea>
+            
+            <div class="btn-group">
+                <button class="btn btn-primary" id="saveLogBtn">✨ 保存今日日志</button>
+                <button class="btn btn-secondary" id="clearFormBtn">清空表单</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 筛选和搜索 -->
+    <div class="stats-bar">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 搜索日志内容...">
+        </div>
+        <select id="stageFilter">
+            <option value="all">全部阶段</option>
+            <option value="电路设计">⚡ 电路设计</option>
+            <option value="元件焊接">🔧 元件焊接/搭建</option>
+            <option value="调试测试">📊 调试与测试</option>
+            <option value="整机组装">🖥️ 整机组装</option>
+            <option value="问题排查">⚠️ 问题排查</option>
+        </select>
+        <span id="statsInfo" style="font-size:13px; background:#fff; padding:4px 12px; border-radius:30px;">📋 0条记录</span>
+    </div>
+
+    <!-- 日志列表展示 -->
+    <div class="card">
+        <h2>📓 硬件安装日志·记录本</h2>
+        <div id="logListContainer">
+            <div class="empty-state">✨ 暂无日志，记录今天的硬件工作吧~</div>
+        </div>
+    </div>
+    <footer>
+        💾 数据自动保存在浏览器本地 | 多功能电子八音盒 · 课设硬件日志专用
+    </footer>
+</div>
+
+<script>
+    // 存储key
+    const STORAGE_KEY = 'musicBox_hardware_logs';
+    
+    let logs = [];
+    
+    // DOM 元素
+    const workStage = document.getElementById('workStage');
+    const designContent = document.getElementById('designContent');
+    const problems = document.getElementById('problems');
+    const solutions = document.getElementById('solutions');
+    const saveLogBtn = document.getElementById('saveLogBtn');
+    const clearFormBtn = document.getElementById('clearFormBtn');
+    const searchInput = document.getElementById('searchInput');
+    const stageFilter = document.getElementById('stageFilter');
+    const logListContainer = document.getElementById('logListContainer');
+    const statsInfo = document.getElementById('statsInfo');
+    
+    // 获取当前时间
+    function getCurrentDate() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+        const weekday = weekdays[now.getDay()];
+        return `${year}.${month}.${day} (${weekday})`;
+    }
+    
+    // 加载数据
+    function loadLogs() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+            try {
+                logs = JSON.parse(stored);
+                if (!Array.isArray(logs)) logs = [];
+            } catch(e) { logs = []; }
+        }
+        // 如果没有数据，添加今天/昨天的示例（展示模板效果）
+        if (logs.length === 0) {
+            logs = [
+                {
+                    id: Date.now() - 86400000,
+                    date: getYesterdayDate(),
+                    stage: "电路设计",
+                    design: "设计八音盒主控电路，采用STC89C52作为主控，连接蜂鸣器、按键矩阵和LED指示灯。使用Proteus绘制原理图，确定引脚分配：P1.0-P1.3接按键，P2.0接蜂鸣器。",
+                    problem: "仿真时蜂鸣器不发声，检查发现是驱动电流不足，需要加三极管放大。",
+                    solution: "加入8550三极管驱动电路，调整限流电阻为1kΩ，仿真成功。",
+                },
+                {
+                    id: Date.now(),
+                    date: getCurrentDate(),
+                    stage: "元件焊接",
+                    design: "今天开始焊接电路板，按照原理图布局元件，先焊接电源部分和主控芯片底座。",
+                    problem: "焊接时不小心造成两个焊盘短路，且晶振引脚虚焊。",
+                    solution: "用吸锡器清理短路点，重新补焊晶振引脚，并用万用表测试通断。",
+                }
+            ];
+            saveToLocal();
+        }
+        renderLogs();
+    }
+    
+    function getYesterdayDate() {
+        const now = new Date();
+        now.setDate(now.getDate() - 1);
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+        const weekday = weekdays[now.getDay()];
+        return `${year}.${month}.${day} (${weekday})`;
+    }
+    
+    function saveToLocal() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+    }
+    
+    // 添加新日志
+    function addLog() {
+        const stage = workStage.value;
+        const design = designContent.value.trim();
+        const problem = problems.value.trim();
+        const solution = solutions.value.trim();
+        
+        if (!design) {
+            alert("请填写设计/工作内容！记录你的硬件工作~");
+            designContent.focus();
+            return;
+        }
+        
+        const newLog = {
+            id: Date.now(),
+            date: getCurrentDate(),
+            stage: stage,
+            design: design,
+            problem: problem || "暂无",
+            solution: solution || "待解决/记录中"
+        };
+        
+        logs.unshift(newLog);
+        saveToLocal();
+        renderLogs();
+        
+        // 清空表单（保留阶段默认）
+        designContent.value = "";
+        problems.value = "";
+        solutions.value = "";
+        workStage.value = "电路设计";
+        
+        // 提示成功
+        const btn = saveLogBtn;
+        const originalText = btn.innerText;
+        btn.innerText = "✅ 已记录！";
+        setTimeout(() => { btn.innerText = originalText; }, 1500);
+    }
+    
+    // 删除日志
+    function deleteLogById(id) {
+        if (confirm("删除这条硬件日志？")) {
+            logs = logs.filter(log => log.id !== id);
+            saveToLocal();
+            renderLogs();
+        }
+    }
+    
+    // 获取筛选后日志
+    function getFilteredLogs() {
+        let filtered = [...logs];
+        const searchTerm = searchInput.value.trim().toLowerCase();
+        const stageValue = stageFilter.value;
+        
+        if (stageValue !== 'all') {
+            filtered = filtered.filter(log => log.stage === stageValue);
+        }
+        
+        if (searchTerm) {
+            filtered = filtered.filter(log => 
+                log.design.toLowerCase().includes(searchTerm) ||
+                log.problem.toLowerCase().includes(searchTerm) ||
+                log.solution.toLowerCase().includes(searchTerm)
+            );
+        }
+        return filtered;
+    }
+    
+    // 转义HTML
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/\n/g, '<br>');
+    }
+    
+    // 渲染日志
+    function renderLogs() {
+        const filtered = getFilteredLogs();
+        const total = logs.length;
+        statsInfo.innerHTML = `📋 显示 ${filtered.length} / ${total} 条`;
+        
+        if (filtered.length === 0) {
+            logListContainer.innerHTML = `<div class="empty-state">🔍 没有找到相关硬件日志，试试添加一条~</div>`;
+            return;
+        }
+        
+        let html = '';
+        filtered.forEach(log => {
+            // 阶段样式映射
+            let stageClass = "";
+            if(log.stage === "电路设计") stageClass = "⚡";
+            else if(log.stage === "元件焊接") stageClass = "🔧";
+            else if(log.stage === "调试测试") stageClass = "📊";
+            else if(log.stage === "整机组装") stageClass = "🖥️";
+            else stageClass = "⚠️";
+            
+            html += `
+                <div class="log-entry">
+                    <div class="log-header">
+                        <span class="log-date">📅 ${escapeHtml(log.date)}</span>
+                        <span class="log-stage">${stageClass} ${escapeHtml(log.stage)}</span>
+                    </div>
+                    <div class="log-section">
+                        <strong>🔨 设计/工作内容</strong>
+                        <div class="log-content">${escapeHtml(log.design)}</div>
+                    </div>
+                    <div class="log-section" style="background:#fff5f0;">
+                        <strong>⚠️ 遇到的问题</strong>
+                        <div class="log-content">${escapeHtml(log.problem)}</div>
+                    </div>
+                    <div class="log-section" style="background:#eef5f0;">
+                        <strong>✅ 解决方案 / 收获</strong>
+                        <div class="log-content">${escapeHtml(log.solution)}</div>
+                    </div>
+                    <div class="delete-log">
+                        <button onclick="deleteLogById(${log.id})">🗑️ 删除此记录</button>
+                    </div>
+                </div>
+            `;
+        });
+        logListContainer.innerHTML = html;
+    }
+    
+    // 清空表单
+    function clearForm() {
+        designContent.value = "";
+        problems.value = "";
+        solutions.value = "";
+        workStage.value = "电路设计";
+        designContent.focus();
+    }
+    
+    // 绑定事件 & 实时搜索筛选
+    function bindEvents() {
+        saveLogBtn.addEventListener('click', addLog);
+        clearFormBtn.addEventListener('click', clearForm);
+        searchInput.addEventListener('input', () => renderLogs());
+        stageFilter.addEventListener('change', () => renderLogs());
+    }
+    
+    // 暴露删除函数给全局
+    window.deleteLogById = deleteLogById;
+    
+    // 初始化
+    function init() {
+        bindEvents();
+        loadLogs();
+    }
+    
+    init();
+</script>
+</body>
+</html>
